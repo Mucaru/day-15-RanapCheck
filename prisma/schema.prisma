@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN_RS
+  SUPERADMIN
+}
+
+enum HospitalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum RoomCategory {
+  VIP
+  KELAS_1
+  KELAS_2
+  KELAS_3
+  BPJS
+  ICU
+  ISOLASI
+}
+
+model User {
+  id            String      @id @default(cuid())
+  name          String
+  email         String      @unique
+  passwordHash  String
+  role          Role        @default(USER)
+  createdAt     DateTime    @default(now())
+
+  hospital      Hospital?   @relation("HospitalAdmins", fields: [hospitalId], references: [id])
+  hospitalId    String?
+
+  createdHospitals Hospital[] @relation("HospitalCreatedBy")
+  watchlists    Watchlist[]
+
+  @@index([hospitalId])
+}
+
+model Hospital {
+  id          String          @id @default(cuid())
+  name        String
+  address     String
+  lat         Float
+  lng         Float
+  phone       String
+  status      HospitalStatus  @default(PENDING)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  createdById String
+  createdBy   User            @relation("HospitalCreatedBy", fields: [createdById], references: [id])
+
+  admins      User[]          @relation("HospitalAdmins")
+  roomTypes   RoomType[]
+  watchlists  Watchlist[]
+
+  @@index([status])
+  @@index([lat, lng])
+}
+
+model RoomType {
+  id             String        @id @default(cuid())
+  hospitalId     String
+  hospital       Hospital      @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+  category       RoomCategory
+  totalBeds      Int
+  availableBeds  Int
+  pricePerDay    Int?
+  lastUpdatedAt  DateTime      @default(now())
+
+  watchlists     Watchlist[]
+
+  @@index([hospitalId])
+  @@index([category])
+}
+
+model Watchlist {
+  id           String     @id @default(cuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hospitalId   String
+  hospital     Hospital   @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+  roomTypeId   String?
+  roomType     RoomType?  @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+  notifiedAt   DateTime?
+
+  @@unique([userId, hospitalId, roomTypeId])
+  @@index([userId])
+  @@index([hospitalId])
+}
+
+model NotificationLog {
+  id           String    @id @default(cuid())
+  watchlistId  String
+  sentAt       DateTime  @default(now())
+}
