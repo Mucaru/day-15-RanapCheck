@@ -1,3 +1,4 @@
+@import "leaflet/dist/leaflet.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -5,6 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -46,41 +48,67 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-status-available: var(--status-available);
+  --color-status-available-bg: var(--status-available-bg);
+  --color-status-limited: var(--status-limited);
+  --color-status-limited-bg: var(--status-limited-bg);
+  --color-status-full: var(--status-full);
+  --color-status-full-bg: var(--status-full-bg);
 }
 
 :root {
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.205 0.02 200);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.205 0.02 200);
+
+  /* Primary: teal gelap (#0F4C4C) */
+  --primary: oklch(0.38 0.06 195);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+
+  --secondary: oklch(0.97 0.005 195);
+  --secondary-foreground: oklch(0.25 0.03 195);
+  --muted: oklch(0.96 0.005 90);
+  --muted-foreground: oklch(0.5 0.01 195);
+
+  /* Accent dipakai khusus elemen data/interactive: biru elektrik (#2563EB) */
+  --accent: oklch(0.55 0.19 258);
+  --accent-foreground: oklch(0.985 0 0);
+
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --border: oklch(0.92 0.005 195);
+  --input: oklch(0.92 0.005 195);
+  --ring: oklch(0.55 0.19 258);
+
+  --chart-1: oklch(0.55 0.19 258);
+  --chart-2: oklch(0.38 0.06 195);
+  --chart-3: oklch(0.7 0.15 160);
+  --chart-4: oklch(0.75 0.15 70);
+  --chart-5: oklch(0.6 0.2 25);
+
+  --radius: 0.75rem;
+
+  --sidebar: oklch(0.205 0.02 195);
+  --sidebar-foreground: oklch(0.96 0.005 90);
+  --sidebar-primary: oklch(0.55 0.19 258);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.28 0.03 195);
+  --sidebar-accent-foreground: oklch(0.96 0.005 90);
+  --sidebar-border: oklch(0.3 0.02 195 / 40%);
+  --sidebar-ring: oklch(0.55 0.19 258);
+
+  /* Off-white hangat sebagai base */
+  --background: oklch(0.99 0.004 90);
+  --foreground: oklch(0.2 0.02 195);
+
+  /* Custom: status semantic (dipakai via arbitrary value / utility class custom) */
+  --status-available: oklch(0.65 0.17 150);
+  --status-available-bg: oklch(0.95 0.05 150);
+  --status-limited: oklch(0.75 0.16 70);
+  --status-limited-bg: oklch(0.95 0.07 70);
+  --status-full: oklch(0.6 0.2 25);
+  --status-full-bg: oklch(0.95 0.06 25);
 }
 
 .dark {
@@ -126,5 +154,8 @@
   }
   html {
     @apply font-sans;
+  }
+  .leaflet-container {
+    isolation: isolate;
   }
 }
