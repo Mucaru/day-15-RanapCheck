@@ -4,7 +4,7 @@
 
 RanapCheck dibangun untuk menjawab masalah nyata yang sering dialami keluarga pasien di Indonesia: saat butuh kamar rawat inap darurat, mereka harus menelepon satu per satu rumah sakit tanpa tahu mana yang punya kamar kosong. RanapCheck menghimpun data ketersediaan kamar dari banyak rumah sakit sekaligus, lengkap dengan jarak, kelas kamar, dan indikator seberapa "segar" data tersebut.
 
-**[Live Demo →](#)** _(isi link Vercel setelah deploy)_
+**[Live Demo →](https://day-15-ranap-check.vercel.app)**
 
 ---
 
